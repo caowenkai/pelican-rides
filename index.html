@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9e9">
+  <title>鹈鹕骑车 · Pelican Rides</title>
+  <style>
+    :root { --ink: #163346; --paper: #fff9e9; --coral: #eb4f31; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .wrap { width: min(100% - 48px, 1040px); margin: auto; padding: 32px 0; }
+    header, .caption, footer, .guide, .mark { display: flex; align-items: center; }
+    header, .caption, footer { justify-content: space-between; gap: 12px; }
+    header { margin-bottom: 26px; }
+    .mark { gap: 14px; }
+    .bird { width: 90px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(30px, 4vw, 43px); letter-spacing: .02em; line-height: 1.15; font-weight: 900; }
+    .en { font: 900 13px/1.5 Helvetica, Arial, sans-serif; letter-spacing: .23em; color: #bb4225; }
+    button { color: inherit; font: inherit; cursor: pointer; background: transparent; border: 1.6px solid currentColor; border-radius: 24px; padding: 9px 16px; }
+    .guide { gap: 8px; font-weight: 650; font-size: 15px; }
+    button:hover { background: #ffdf7e; }
+    :focus-visible { outline: 4px solid #13739b; outline-offset: 5px; }
+    main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+    a { text-decoration: none; color: inherit; background: #fffefa; border-radius: 18px; border: 2px solid; overflow: hidden; box-shadow: 0 4px var(--ink); transition: transform .2s, box-shadow .2s; }
+    a img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-bottom: 2px solid var(--ink); }
+    .caption { padding: 15px 19px 17px; }
+    h2 { font-size: 21px; font-weight: 750; line-height: 1.4; }
+    .caption p { color: #50606a; margin-top: 4px; font-size: 14px; line-height: 1.5; }
+    .arrow { width: 40px; height: 40px; padding: 7px; border: 1.8px solid; border-radius: 50%; background: var(--tint); flex-shrink: 0; }
+    @media (hover:hover) {
+      a:hover { transform: translateY(-3px); box-shadow: 0 7px var(--ink); }
+    }
+    a:active { transform: translateY(2px); box-shadow: 0 2px var(--ink); }
+    footer { margin-top: 28px; font-size: 13px; letter-spacing: .06em; color: #56666e; }
+    footer::before { content: ""; flex: 1; border-bottom: 2px dashed #b9b7a7; }
+    dialog { width: min(90vw, 480px); padding: 26px; color: inherit; border: 2px solid; border-radius: 18px; background: var(--paper); box-shadow: 0 5px; }
+    dialog::backdrop { background: #0b2136a8; }
+    dt { font-weight: 750; margin: 14px 0 4px; }
+    dd { margin: 0; line-height: 1.75; font-size: 15px; }
+    dialog button { width: 100%; background: #ffdf7e; font-weight: bold; }
+    @media (max-width: 740px) {
+      .wrap { width: min(100% - 32px, 520px); padding: 22px 0; }
+      main { grid-template-columns: 1fr; gap: 22px; }
+      header { margin-bottom: 20px; }
+      .bird { width: 62px; }
+      .mark { gap: 8px; }
+      .en { font-size: 10px; letter-spacing: .18em; }
+      .guide { padding: 9px 12px; font-size: 14px; gap: 6px; }
+      .caption { padding: 13px 14px 15px; }
+      h2 { font-size: 19px; }
+      .caption p { font-size: 13px; }
+      .arrow { width: 36px; height: 36px; }
+    }
+    @media (max-width: 360px) { .guide svg { display: none; } .bird { width: 50px; } h1 { font-size: 26px; } }
+    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </svg>
+  <div class="wrap">
+    <header>
+      <div class="mark">
+        <svg class="bird" viewBox="0 0 104 82" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="43" cy="41" r="37.5" fill="#ffdb73"/>
+          <path d="M40 54Q21 48 4 53l12 5-8 7q16 0 32-5" fill="#eb4f31"/>
+          <path d="M38 59q-6-10-11-22C20 13 55 8 61 32L55 46l8 12Q51 68 38 59Z" fill="#fffefa"/>
+          <path d="M55 32l40 5q6 1 6 6c-2 10-37 17-48 2-4-6-2-11 2-13Z" fill="#ffac3a"/>
+          <path d="m53 39 46 4M32 51q12 3 23-4l6 9q-13 10-25 5Z" fill="#eb4f31"/>
+          <circle cx="44" cy="32" r="2.7" fill="currentColor"/>
+          <path d="M22 30C18 10 44 1 56 19l12 3-44 8Z" fill="#51c8c2"/>
+          <path d="m26 25 28-6M12 40H2m16 5h-7"/>
+        </svg>
+        <div><h1>鹈鹕骑车</h1><div class="en" lang="en">PELICAN RIDES</div></div>
+      </div>
+      <button class="guide" type="button" aria-haspopup="dialog" onclick="document.getElementById('guide').showModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2.5M12 16.5v1" stroke-linecap="round"/></svg>
+        操作指南
+      </button>
+    </header>
+    <main aria-label="选择骑行版本">
+      <a href="rides/02-鹈鹕飞车-小霸王版.html" style="--tint:#ffba80">
+        <img src="previews/arcade.jpg" alt="红白游戏机里的像素海岸">
+        <div class="caption">
+          <div><h2>鹈鹕飞车 · 小霸王版</h2><p>按住 B 加速，跳起来接住金币。</p></div>
+          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </div>
+      </a>
+      <a href="rides/03-鹈鹕兜风记.html" style="--tint:#ffdf7e">
+        <img src="previews/club.jpg" alt="海滨插画里的灯塔、帆船和自行车">
+        <div class="caption">
+          <div><h2>鹈鹕兜风记</h2><p>摇响车铃，看看入夜后的灯塔。</p></div>
+          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </div>
+      </a>
+      <a href="rides/04-鹈鹕骑行.html" style="--tint:#88dbd2">
+        <img src="previews/coast.jpg" alt="戴红围巾的三维鹈鹕骑过海岸公路">
+        <div class="caption">
+          <div><h2>鹈鹕骑行</h2><p>拖动视角，从四个机位看海。</p></div>
+          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </div>
+      </a>
+      <a href="rides/霓潮-朋克鹈鹕.html" style="--tint:#cdbaff">
+        <img src="previews/neon.jpg" alt="朋克鹈鹕骑着发光的自行车穿过霓虹街区">
+        <div class="caption">
+          <div><h2>霓潮 · 朋克鹈鹕</h2><p>打开雨幕，跟着霓虹车轮穿过夜色。</p></div>
+          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </div>
+      </a>
+    </main>
+    <footer>四个版本均可离线打开</footer>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">操作指南</h2>
+    <dl>
+      <dt>鹈鹕飞车 · 小霸王版</dt>
+      <dd>A 或空格跳跃，按住 B 加速，S 换景，回车暂停。</dd>
+      <dt>鹈鹕兜风记</dt>
+      <dd>拖动滑杆调速，按 B 响铃。点右上角的月亮切换昼夜，点相机保存画面。</dd>
+      <dt>鹈鹕骑行</dt>
+      <dd>拖动画面调整视角，按 V 切换机位，按 B 响铃。</dd>
+      <dt>霓潮 · 朋克鹈鹕</dt>
+      <dd>按 1、2、3 切换跟拍、环绕和特写。R 开关雨幕，S 保存画面，双击回到跟拍。</dd>
+      <dt>返回合集</dt>
+      <dd>手机可使用画面上的按钮。想换一版时，用浏览器的返回键回到这里。</dd>
+    </dl>
+    <form method="dialog"><button>关闭</button></form>
+  </dialog>
+</body>
+</html>
